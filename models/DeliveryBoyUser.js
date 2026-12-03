@@ -53,6 +53,10 @@ const DeliveryBoyUserSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
+    isWhitelisted: {
+        type: Boolean,
+        default: false,
+    },
     termsAndConditionsAccepted: {
         type: Boolean,
         default: false,

@@ -16,7 +16,7 @@ export async function GET() {
 export async function PATCH(request) {
     try {
         await dbConnect();
-        const { id, isBlocked, isActive } = await request.json();
+        const { id, isBlocked, isActive, isWhitelisted } = await request.json();
 
         if (!id) {
             return NextResponse.json({ success: false, error: 'Delivery Boy ID is required' }, { status: 400 });
@@ -32,6 +32,9 @@ export async function PATCH(request) {
         }
         if (isActive !== undefined) {
             updateData.isActive = isActive;
+        }
+        if (isWhitelisted !== undefined) {
+            updateData.isWhitelisted = Boolean(isWhitelisted);
         }
 
         const updatedBoy = await DeliveryBoyUser.findByIdAndUpdate(

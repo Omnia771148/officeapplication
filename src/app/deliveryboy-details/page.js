@@ -60,6 +60,27 @@ export default function DeliveryBoyDetailsPage() {
         }
     };
 
+    const handleWhitelistToggle = async (id, shouldWhitelist) => {
+        try {
+            const response = await fetch('/api/deliveryboys', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, isWhitelisted: shouldWhitelist })
+            });
+            const data = await response.json();
+            if (data.success) {
+                setDeliveryBoys(prev => prev.map(b => 
+                    b._id === id ? { ...b, isWhitelisted: shouldWhitelist } : b
+                ));
+            } else {
+                alert('Failed to update whitelist status: ' + (data.error || 'Unknown error'));
+            }
+        } catch (err) {
+            console.error('Error toggling whitelist status:', err);
+            alert('Failed to update whitelist status.');
+        }
+    };
+
     const filteredDeliveryBoys = deliveryBoys.filter(boy => {
         if (filter === 'active') return boy.isActive === true && !boy.isBlocked;
         if (filter === 'inactive') return boy.isActive !== true || boy.isBlocked;
@@ -126,9 +147,26 @@ export default function DeliveryBoyDetailsPage() {
                             <div key={boy._id} className="deliveryBoyCard">
                                 <div className="deliveryBoyCardHeader">
                                     <h3 className="deliveryBoyName">{boy.name}</h3>
-                                    <span className={`statusBadge ${boy.isBlocked || !boy.isActive ? 'inactive' : 'active'}`}>
-                                        {boy.isBlocked ? 'Blocked' : boy.isActive ? 'Active' : 'Inactive'}
-                                    </span>
+                                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                                        {boy.isWhitelisted && (
+                                            <span
+                                                style={{
+                                                    padding: '4px 10px',
+                                                    borderRadius: '999px',
+                                                    fontSize: '0.75rem',
+                                                    fontWeight: '700',
+                                                    backgroundColor: '#eff6ff',
+                                                    color: '#1d4ed8',
+                                                    border: '1px solid #bfdbfe'
+                                                }}
+                                            >
+                                                Whitelisted
+                                            </span>
+                                        )}
+                                        <span className={`statusBadge ${boy.isBlocked || !boy.isActive ? 'inactive' : 'active'}`}>
+                                            {boy.isBlocked ? 'Blocked' : boy.isActive ? 'Active' : 'Inactive'}
+                                        </span>
+                                    </div>
                                 </div>
 
                                 <div className="deliveryBoyCardBody">
@@ -251,6 +289,25 @@ export default function DeliveryBoyDetailsPage() {
                                             onClick={() => handleBlockToggle(boy._id, true)}
                                         >
                                             Block
+                                        </button>
+                                    </div>
+                                    <div style={{ display: 'flex', marginTop: '10px' }}>
+                                        <button
+                                            style={{
+                                                width: '100%',
+                                                padding: '10px 14px',
+                                                borderRadius: '8px',
+                                                border: '1px solid #2563eb',
+                                                fontWeight: '600',
+                                                fontSize: '0.9rem',
+                                                cursor: 'pointer',
+                                                backgroundColor: boy.isWhitelisted ? '#2563eb' : '#f8fafc',
+                                                color: boy.isWhitelisted ? '#ffffff' : '#2563eb',
+                                                transition: 'all 0.2s'
+                                            }}
+                                            onClick={() => handleWhitelistToggle(boy._id, !boy.isWhitelisted)}
+                                        >
+                                            {boy.isWhitelisted ? 'Whitelisted (Remove Whitelist)' : 'Whitelist Delivery Boy'}
                                         </button>
                                     </div>
                                 </div>
