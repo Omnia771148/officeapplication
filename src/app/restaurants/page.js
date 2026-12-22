@@ -487,6 +487,12 @@ export default function RestaurantsPage() {
                             </button>
                         </Link>
 
+                        <Link href={`/restaurant-statistics/${selectedBranch.id}`}>
+                            <button className="branchActionButton" style={{ backgroundColor: '#0d9488', color: 'white' }}>
+                                📊 Statistics
+                            </button>
+                        </Link>
+
                         <Link href={`/restaurant-dashboard/${selectedBranch.id}`}>
                             <button className="branchActionButton dashboardRedirect" style={{ backgroundColor: '#34495e', minWidth: '220px' }}>
                                 View Full Dashboard Page →

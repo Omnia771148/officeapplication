@@ -907,6 +907,12 @@ export default function RestaurantDashboardPage({ params }) {
                     </button>
                 </Link>
 
+                <Link href={`/restaurant-statistics/${id}`}>
+                    <button className="branchActionButton" style={{ backgroundColor: '#0d9488', color: 'white' }}>
+                        📊 Statistics
+                    </button>
+                </Link>
+
                 <Link href={`/add-item-customer?restaurantId=${id}`}>
                     <button className="branchActionButton customerItem" style={{ backgroundColor: '#e67e22', color: 'white' }}>
                         Add Customer Item

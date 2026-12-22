@@ -110,6 +110,26 @@ export default function Dashboard() {
             <div style={{ width: '90%', maxWidth: '800px', marginBottom: '20px' }}>
                 <button
                     className="branchButton"
+                    style={{ '--btn-color': '#0d9488' }}
+                    onClick={() => router.push('/delivery-timings')}
+                >
+                    ⏱️ Delivery Timings
+                </button>
+            </div>
+
+            <div style={{ width: '90%', maxWidth: '800px', marginBottom: '20px' }}>
+                <button
+                    className="branchButton"
+                    style={{ '--btn-color': '#14b8a6' }}
+                    onClick={() => router.push('/delivery-fees')}
+                >
+                    🚴 Delivery Fees
+                </button>
+            </div>
+
+            <div style={{ width: '90%', maxWidth: '800px', marginBottom: '20px' }}>
+                <button
+                    className="branchButton"
                     style={{ '--btn-color': '#00bcd4' }}
                     onClick={() => router.push('/controls')}
                 >

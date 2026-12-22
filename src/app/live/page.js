@@ -98,7 +98,6 @@ export default function LivePage() {
             <main className="ordersGrid">
                 {orderStatuses.length === 0 ? (
                     <div className="noDataContainer">
-                        <div className="noDataIcon">📦</div>
                         <p className="noData">No active live orders right now.</p>
                         <span className="noDataSub">New orders will automatically appear here in real-time.</span>
                     </div>
